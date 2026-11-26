@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Connect Four – Monte Carlo Tree Search</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <h1>🔴 Connect Four vs MCTS 🟡</h1>
+  <p class="sub">The AI plays <b>thousands of random games</b> from the current position for every move, then picks the move that won most often: <b>Monte Carlo Tree Search</b>, the search behind AlphaGo.</p>
+  <main>
+    <section>
+      <div id="arrows"></div>
+      <div id="board"></div>
+      <p id="status"></p>
+    </section>
+    <aside>
+      <div class="btns"><button id="newYou">New game: I start 🔴</button><button id="newAi">New game: AI starts</button></div>
+      <label>AI thinking power: <b id="simsOut">3,000</b> simulated games per move
+        <input type="range" id="sims" min="0" max="5" step="1" value="3" />
+        <span class="hint"><span>beginner</span><span>strong</span></span>
+      </label>
+      <h2>🧠 AI's last move</h2>
+      <div id="think"></div>
+      <p class="info">For each column: how often the AI's simulated games starting there were won (bar), and how many of the simulations it spent on that column (number). It plays the <b>most-explored</b> column: promising moves get explored more.</p>
+      <div class="score"><span>You <b id="sYou">0</b></span><span>Draws <b id="sDraw">0</b></span><span>AI <b id="sAi">0</b></span></div>
+    </aside>
+  </main>
+  <script src="mcts.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
